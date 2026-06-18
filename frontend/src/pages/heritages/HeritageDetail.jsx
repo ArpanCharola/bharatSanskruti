@@ -1,6 +1,7 @@
 // src/pages/HeritageDetail.jsx
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { MapPin, CalendarDays } from "lucide-react";
 import { API_BASE_URL } from "../../config/api";
 
 export default function HeritageDetail() {
@@ -60,15 +61,19 @@ export default function HeritageDetail() {
         </div>
         {/* ✅ Add padding and spacing to text content */}
         <div className="md:w-1/2 p-6 space-y-4">
-          <h1 className="text-3xl font-bold">{heritage.name}</h1>
-          <p className="text-gray-600">
-            Location: {heritage.city}{heritage.stateOrUT ? `, ${heritage.stateOrUT}` : ""}
-          </p>
-          {heritage.builtIn && (
-            <p className="text-gray-600">
-              Built In: {heritage.builtIn}
-            </p>
-          )}
+          <h1 className="text-3xl font-bold text-primary">{heritage.name}</h1>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-gray-600">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin size={17} className="text-accent shrink-0" />
+              {heritage.city}{heritage.stateOrUT ? `, ${heritage.stateOrUT}` : ""}
+            </span>
+            {heritage.builtIn && (
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarDays size={17} className="text-accent shrink-0" />
+                Built in {heritage.builtIn}
+              </span>
+            )}
+          </div>
           {lines.length > 0 && (
             <div className="text-gray-800 space-y-2">
               {lines.map((ln, i) => (

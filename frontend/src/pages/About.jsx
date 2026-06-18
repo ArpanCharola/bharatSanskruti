@@ -29,6 +29,7 @@ const TEAM_MEMBERS = [
     role: 'Fullstack Developer',
     photo: ArpanPhoto,
     imageClass: 'team-image--arpan',
+    bio: 'Builds Bharat Sanskriti end to end — from the MongoDB data models to the React interface you are using now. He pairs clean engineering with cultural storytelling, and obsesses over the small details that make the experience feel effortless.',
     socials: [
       {
         type: 'linkedin',
@@ -54,6 +55,7 @@ const TEAM_MEMBERS = [
     role: 'Strategist & Cultural Curator',
     photo: KrishPhoto,
     imageClass: 'team-image--krish',
+    bio: 'Shapes what Bharat Sanskriti covers and why it matters — curating the heritage, traditions, and festivals featured across the site. He bridges research and product, making sure every story stays accurate and keeps India’s living culture front and center.',
     socials: [
       {
         type: 'linkedin',
@@ -118,6 +120,7 @@ const About = () => {
                   <div className="team-info">
                     <h3 className="team-name">{member.displayName}</h3>
                     <p className="team-role">{member.role}</p>
+                    {member.bio && <p className="team-bio">{member.bio}</p>}
                     <div className="team-social">
                       {member.socials.map((social) => {
                         const Icon = SOCIAL_ICONS[social.type];

@@ -1,5 +1,36 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import bgVideo from "../../assets/videos/bgVideo.mp4";
+
+// Whole-card link to a state/UT detail page — no separate "View More" link.
+function StateCard({ item }) {
+  return (
+    <Link
+      to={`/states/${item.slug}`}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+    >
+      <div className="relative overflow-hidden">
+        <img
+          src={item.thumbnail}
+          alt={item.name}
+          loading="lazy"
+          className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-xl font-bold text-primary transition-colors group-hover:text-secondary">
+          {item.name}
+        </h3>
+        <p className="mt-1 flex-1 text-sm text-gray-500">{item.tagline}</p>
+        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent">
+          Explore
+          <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
+      </div>
+    </Link>
+  );
+}
 
 export default function StatesList() {
   // ✅ Example data (replace/add more later)
@@ -247,10 +278,10 @@ const states = [
         {/* Text overlay */}
         <div className="relative z-10 flex items-center justify-center h-full text-center text-white px-6">
           <div>
-            <h1 className="text-6xl md:text-7xl font-bold text-yellow-400 drop-shadow-lg">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-yellow-400 drop-shadow-lg">
               Explore India’s States & UTs
             </h1>
-            <p className="mt-6 text-2xl md:text-3xl text-gray-200">
+            <p className="mt-6 text-lg sm:text-2xl md:text-3xl text-gray-200">
               Diversity of Culture, Heritage, and Traditions across India
             </p>
           </div>
@@ -264,30 +295,7 @@ const states = [
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 px-6 lg:px-12 w-full">
           {states.map((state) => (
-            <div
-              key={state.slug}
-              className="bg-white rounded-xl shadow-lg hover:shadow-2xl transform hover:scale-105 transition duration-300 overflow-hidden h-[400px] flex flex-col w-full"
-            >
-              <img
-                src={state.thumbnail}
-                alt={state.name}
-                className="w-full h-56 object-cover"
-              />
-              <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-2xl font-semibold text-primary">
-                  {state.name}
-                </h3>
-                <p className="text-gray-600">{state.tagline}</p>
-                <div className="mt-auto">
-                  <Link
-                    to={`/states/${state.slug}`}
-                    className="mt-4 inline-block text-yellow-500 font-semibold hover:underline"
-                  >
-                    View More →
-                  </Link>
-                </div>
-              </div>
-            </div>
+            <StateCard key={state.slug} item={state} />
           ))}
         </div>
       </section>
@@ -299,30 +307,7 @@ const states = [
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 px-6 lg:px-12 w-full">
           {uts.map((ut) => (
-            <div
-              key={ut.slug}
-              className="bg-white rounded-xl shadow-lg hover:shadow-2xl transform hover:scale-105 transition duration-300 overflow-hidden h-[400px] flex flex-col w-full"
-            >
-              <img
-                src={ut.thumbnail}
-                alt={ut.name}
-                className="w-full h-56 object-cover"
-              />
-              <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-2xl font-semibold text-primary">
-                  {ut.name}
-                </h3>
-                <p className="text-gray-600">{ut.tagline}</p>
-                <div className="mt-auto">
-                  <Link
-                    to={`/states/${ut.slug}`}
-                    className="mt-4 inline-block text-yellow-500 font-semibold hover:underline"
-                  >
-                    View More →
-                  </Link>
-                </div>
-              </div>
-            </div>
+            <StateCard key={ut.slug} item={ut} />
           ))}
         </div>
       </section>

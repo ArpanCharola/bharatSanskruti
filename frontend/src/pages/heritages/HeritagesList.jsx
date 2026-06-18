@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { MapPin, CalendarDays, ArrowRight } from "lucide-react";
 import { API_BASE_URL } from "../../config/api";
 
 export default function HeritagesList() {
@@ -89,28 +90,41 @@ export default function HeritagesList() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 justify-center">
         {current.map((h) => (
-          <div key={h._id} className="bg-white shadow-lg rounded-lg overflow-hidden hover:shadow-xl transition">
-            <img
-              src={h.media || "/placeholder-heritage.jpg"}
-              alt={h.name}
-              className="w-full h-56 object-cover"
-              loading="lazy"
-              onError={(e) => (e.currentTarget.src = "/placeholder-heritage.jpg")}
-            />
-            <div className="p-6 text-left">
-              <h2 className="text-2xl font-bold text-primary mb-1">{h.name}</h2>
-              <p className="text-sm text-gray-600 mb-2">
-                📍 {h.city}{h.stateOrUT ? `, ${h.stateOrUT}` : ""}{h.builtIn ? ` • 🕰 ${h.builtIn}` : ""}
-              </p>
-              <p className="text-gray-700 mb-4">{(h.description || "").split("\n")[0]}</p>
-              <Link 
-                to={`/heritages/${h.slug}`} 
-                className="text-accent font-semibold hover:underline"
-              >
-                Learn More →
-              </Link>
+          <Link
+            key={h._id}
+            to={`/heritages/${h.slug}`}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <div className="overflow-hidden">
+              <img
+                src={h.media || "/placeholder-heritage.jpg"}
+                alt={h.name}
+                className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-110"
+                loading="lazy"
+                onError={(e) => (e.currentTarget.src = "/placeholder-heritage.jpg")}
+              />
             </div>
-          </div>
+            <div className="p-6 text-left flex flex-col flex-1">
+              <h2 className="text-2xl font-bold text-primary mb-2 group-hover:text-secondary transition-colors">{h.name}</h2>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600 mb-3">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin size={15} className="text-accent shrink-0" />
+                  {h.city}{h.stateOrUT ? `, ${h.stateOrUT}` : ""}
+                </span>
+                {h.builtIn && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <CalendarDays size={15} className="text-accent shrink-0" />
+                    {h.builtIn}
+                  </span>
+                )}
+              </div>
+              <p className="text-gray-700 mb-4 flex-1">{(h.description || "").split("\n")[0]}</p>
+              <span className="inline-flex items-center gap-1 text-accent font-semibold self-start">
+                Learn More
+                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
         ))}
       </div>
 

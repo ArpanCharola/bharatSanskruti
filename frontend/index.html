@@ -5,6 +5,28 @@
     <link rel="icon" type="image/svg+xml" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bharat Sanskriti</title>
+    <!-- Constrain the Botpress chat widget to a tasteful size (matches typical site chatbots) -->
+    <style>
+      .bpFabWrapper { width: 56px !important; height: 56px !important; bottom: 20px !important; right: 20px !important; }
+      .bpFab { width: 56px !important; height: 56px !important; }
+      .bpWebchat {
+        width: min(380px, calc(100vw - 32px)) !important;
+        height: min(600px, calc(100vh - 120px)) !important;
+        max-height: calc(100vh - 120px) !important;
+        bottom: 88px !important;
+        right: 20px !important;
+      }
+      @media (max-width: 480px) {
+        .bpFabWrapper { bottom: 16px !important; right: 16px !important; }
+        .bpWebchat {
+          width: calc(100vw - 24px) !important;
+          height: calc(100vh - 96px) !important;
+          max-height: calc(100vh - 96px) !important;
+          right: 12px !important;
+          bottom: 80px !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

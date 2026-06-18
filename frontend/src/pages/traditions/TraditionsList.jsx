@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import axios from "axios";
 import { API_BASE_URL } from "../../config/api";
 
@@ -44,25 +45,30 @@ export default function TraditionsList() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 justify-center">
         {currentTraditions.map((tradition) => (
-          <div
+          <Link
             key={tradition._id}
-            className="bg-white shadow-lg rounded-lg overflow-hidden hover:shadow-xl transition"
+            to={`/traditions/${tradition.slug}`}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <img
-              src={tradition.media}
-              alt={tradition.name}
-              className="w-full h-56 object-cover"
-            />
-            <div className="p-6">
-              <h2 className="text-2xl font-bold text-primary mb-2">{tradition.name}</h2>
-              <p className="text-gray-600 mb-4">
+            <div className="overflow-hidden">
+              <img
+                src={tradition.media}
+                alt={tradition.name}
+                loading="lazy"
+                className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+            <div className="p-6 flex flex-col flex-1">
+              <h2 className="text-2xl font-bold text-primary mb-2 group-hover:text-secondary transition-colors">{tradition.name}</h2>
+              <p className="text-gray-600 mb-4 flex-1">
                 {tradition.culturalContext.substring(0, 100)}...
               </p>
-              <Link to={`/traditions/${tradition.slug}`} className="text-accent font-semibold hover:underline">
-                Learn More -&gt;
-              </Link>
+              <span className="inline-flex items-center gap-1 text-accent font-semibold self-start">
+                Learn More
+                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
 

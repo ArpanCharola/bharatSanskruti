@@ -164,24 +164,27 @@
 }
 
 .team-image-wrapper {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 2 / 1;
+    width: clamp(150px, 17vw, 190px);
+    height: clamp(150px, 17vw, 190px);
+    margin: 30px auto 0;
     background: #eef2f4;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px;
+    padding: 0;
     position: relative;
     overflow: hidden;
+    border-radius: 50%;
+    border: 4px solid var(--paper-strong);
+    box-shadow: 0 10px 24px rgba(15, 31, 46, 0.2);
 }
 
 .team-image {
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: center;
-    border-radius: 8px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
     position: relative;
     z-index: 1;
     transition: transform 0.35s ease;
@@ -189,11 +192,11 @@
 }
 
 .team-image--arpan {
-    object-position: center;
+    object-position: center 20%;
 }
 
 .team-image--krish {
-    object-position: center;
+    object-position: center 25%;
 }
 
 .team-card:hover .team-image {
@@ -217,11 +220,19 @@
 
 .team-role {
     font-size: 0.72rem;
-    color: var(--ink-soft);
-    font-weight: 600;
+    color: var(--teal);
+    font-weight: 700;
     letter-spacing: 0.4px;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     text-transform: uppercase;
+}
+
+.team-bio {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 38ch;
+    margin: 0 auto 16px;
 }
 
 /* Social Links */
@@ -309,7 +320,7 @@
     }
 
     .team-image-wrapper {
-        height: auto;
+        margin-top: 26px;
     }
 }
 
@@ -346,12 +357,13 @@
     }
 
     .team-image-wrapper {
-        height: auto;
-        aspect-ratio: 3 / 2;
+        width: 160px;
+        height: 160px;
+        margin-top: 24px;
     }
 
     .team-info {
-        padding: 12px 14px 16px;
+        padding: 12px 14px 18px;
     }
 
     .team-name {
@@ -400,12 +412,14 @@
     }
 
     .team-image-wrapper {
-        height: auto;
-        padding: 8px;
+        width: 150px;
+        height: 150px;
+        margin-top: 22px;
+        padding: 0;
     }
 
     .team-info {
-        padding: 10px 12px 14px;
+        padding: 10px 14px 16px;
     }
 
     .team-name {

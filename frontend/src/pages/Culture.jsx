@@ -6,17 +6,17 @@ export default function Culture() {
   return (
     <div className="w-full flex flex-col font-poppins bg-gray-100 min-h-screen">
       {/* 🌟 Hero Section - Full-width and visually striking */}
-      <section className="relative w-full h-[70vh] flex items-center justify-center text-center text-white px-6 overflow-hidden">
+      <section className="relative w-full min-h-[55vh] md:min-h-[70vh] py-20 flex items-center justify-center text-center text-white px-6 overflow-hidden">
         {/* Background Overlay for a richer gradient and text contrast */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#211C84] via-[#4D55CC] to-[#F4B400] opacity-90 z-0"></div>
         {/* Subtle pattern overlay for texture */}
         <div className="absolute inset-0 z-0 opacity-10" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 6h28v28H2V6zm4 0h20v20H6V6zm0 24h4v-4h4v4h4v4H6v-4zm24 0h4v-4h4v4h4v4H30v-4zM20 20h4v-4h4v4h4v4H20v-4zM36 6h20v20H36V6zm4 0h12v12H40V6zm0 24h4v-4h4v4h4v4H40v-4zM2 36h28v20H2V36zm4 0h20v12H6V36zm0 16h4v-4h4v4h4v4H6v-4zm24 0h4v-4h4v4h4v4H30v-4z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }}></div>
 
         <div className="relative z-10 max-w-5xl">
-          <h1 className="text-6xl md:text-7xl font-extrabold leading-tight tracking-tighter drop-shadow-2xl uppercase">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold leading-tight tracking-tight drop-shadow-2xl uppercase">
             Culture of India
           </h1>
-          <p className="mt-6 text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto drop-shadow-lg">
+          <p className="mt-6 text-base sm:text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto drop-shadow-lg">
             A vibrant odyssey through the timeless traditions, diverse landscapes, and rich spiritual tapestry of India.
           </p>
         </div>
@@ -85,45 +85,40 @@ export default function Culture() {
           titleColor: "text-[#211C84]", 
           cardBg: "bg-white" 
         },
-        { 
-          key: "epics", 
-          title: "Cultural Epics", 
-          description: "Unravel the timeless tales of valor, morality, and human spirit found in the great epics that continue to inspire millions.", 
-          bgColor: "bg-gradient-to-b from-blue-50 to-white", 
-          titleColor: "text-[#211C84]", 
-          cardBg: "bg-white" 
-        },
-        { 
-          key: "languages", 
-          title: "Languages of India", 
-          description: "A linguistic mosaic of over a thousand dialects, rooted in ancient scripts like Sanskrit, that showcases India's incredible diversity.", 
-          bgColor: "bg-gradient-to-b from-white to-gray-100", 
-          titleColor: "text-[#211C84]", 
-          cardBg: "bg-white" 
+        {
+          key: "epics",
+          title: "Cultural Epics",
+          description: "Unravel the timeless tales of valor, morality, and human spirit found in the great epics that continue to inspire millions.",
+          bgColor: "bg-gradient-to-b from-blue-50 to-white",
+          titleColor: "text-[#211C84]",
+          cardBg: "bg-white"
         },
       ].map((section) => (
-        <section key={section.key} className={`py-20 px-6 lg:px-20 ${section.bgColor}`}>
+        <section key={section.key} className={`py-14 sm:py-20 px-6 lg:px-20 ${section.bgColor}`}>
           <h2 className={`text-4xl font-extrabold mb-4 text-center uppercase tracking-wide ${section.titleColor}`}>
             {section.title}
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-12 text-center max-w-4xl mx-auto">
             {section.description}
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 w-full">
             {cultureData[section.key].map((item, idx) => (
               <div
                 key={idx}
-                className={`group ${section.cardBg} rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 p-7 flex flex-col items-center text-center border border-gray-200`}
+                className={`group ${section.cardBg} rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 p-5 sm:p-7 flex flex-col items-center text-center border border-gray-200`}
               >
                 {item.image ? (
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full h-52 object-cover rounded-xl mb-6 shadow-md border border-gray-100 group-hover:scale-102 transition-transform duration-300"
-                  />
+                  <div className="w-full overflow-hidden rounded-xl mb-6 shadow-md border border-gray-100">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      loading="lazy"
+                      className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
                 ) : (
-                  // Placeholder for items without images (like some languages)
-                  <div className="w-full h-52 flex items-center justify-center bg-gray-200 rounded-xl mb-6 shadow-md border border-gray-100">
+                  // Placeholder for items without images
+                  <div className="w-full aspect-[4/3] flex items-center justify-center bg-gray-200 rounded-xl mb-6 shadow-md border border-gray-100">
                     <span className="text-gray-500 text-lg font-semibold">No Image</span>
                   </div>
                 )}

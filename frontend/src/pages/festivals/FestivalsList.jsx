@@ -1,6 +1,7 @@
 // src/components/FestivalList.jsx
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import axios from "axios";
 import { API_BASE_URL } from "../../config/api";
 
@@ -36,26 +37,28 @@ export default function FestivalsList() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {currentFestivals.map((festival) => (
-          <div
+          <Link
             key={festival._id}
-            className="bg-white shadow-lg rounded-lg overflow-hidden hover:shadow-xl transition"
+            to={`/festivals/${festival.slug}?page=${currentPage}`}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <img
-              src={festival.media}
-              alt={festival.name}
-              className="w-full h-56 object-cover"
-            />
-            <div className="p-6">
-              <h2 className="text-2xl font-bold text-primary mb-2">{festival.name}</h2>
-              <p className="text-gray-600 mb-4">{festival.description.substring(0, 100)}...</p>
-              <Link
-                to={`/festivals/${festival.slug}?page=${currentPage}`}
-                className="text-accent font-semibold hover:underline"
-              >
-                Learn More -&gt;
-              </Link>
+            <div className="overflow-hidden">
+              <img
+                src={festival.media}
+                alt={festival.name}
+                loading="lazy"
+                className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-110"
+              />
             </div>
-          </div>
+            <div className="p-6 flex flex-col flex-1">
+              <h2 className="text-2xl font-bold text-primary mb-2 group-hover:text-secondary transition-colors">{festival.name}</h2>
+              <p className="text-gray-600 mb-4 flex-1">{festival.description.substring(0, 100)}...</p>
+              <span className="inline-flex items-center gap-1 text-accent font-semibold self-start">
+                Learn More
+                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
         ))}
       </div>
 
