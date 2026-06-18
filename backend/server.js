@@ -4,6 +4,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
+import dns from "dns";
 import traditionRoutes from "./routes/tRoutes.js";
 import heritageRoutes from "./routes/heritageRoutes.js";
 import festivalRoutes from "./routes/festivalRoutes.js";
@@ -38,6 +39,14 @@ if (!process.env.MONGO_URI) {
 }
 if (!process.env.JWT_SECRET) {
   console.warn("JWT_SECRET is missing. Auth routes may fail.");
+}
+
+// DNS workaround: on some Windows setups Node's c-ares resolver fails to read
+// the system DNS server and defaults to 127.0.0.1, which breaks mongodb+srv
+// SRV/TXT lookups (querySrv ECONNREFUSED). If c-ares only has loopback servers,
+// point it at public resolvers. No-op on Linux/Render where DNS is configured.
+if (dns.getServers().every((s) => s === "127.0.0.1" || s === "::1")) {
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
 }
 
 // MongoDB Connection

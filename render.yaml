@@ -1,0 +1,20 @@
+# Render Blueprint — auto-configures the backend web service.
+# Deploy: Render Dashboard -> New + -> Blueprint -> pick this repo -> Apply.
+# Render reads this file and creates the service with the settings below.
+# You only fill in the two secret env vars (MONGO_URI, JWT_SECRET) when prompted.
+services:
+  - type: web
+    name: bharatsanskriti-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/festivals
+    autoDeploy: true
+    envVars:
+      # Render injects PORT automatically — do NOT set it here.
+      - key: MONGO_URI
+        sync: false   # paste in dashboard; must include /bharat-sanskriti
+      - key: JWT_SECRET
+        sync: false   # paste the value from your local backend/.env
