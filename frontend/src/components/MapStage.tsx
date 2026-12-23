@@ -17,7 +17,7 @@ export function MapStage({ first = "rajasthan", sewing = false, eager = false }:
   return (
     <div className="relative">
       <QuiltMap id="map" active={active} onActive={setActive} sewing={sewing} />
-      <p className="absolute bottom-0 left-[23%] text-[0.72rem] max-sm:static max-sm:text-center leading-tight text-ash">Created with mapchart.net</p>
+      <p className="absolute -bottom-5 left-[23%] text-[0.72rem] max-sm:static max-sm:text-center leading-tight text-ash">Created with mapchart.net</p>
       <Link
         href={`/states/${place.slug}`}
         className="swatch z-10 mx-auto mt-4 w-full max-w-[25rem] bg-chuna sm:absolute sm:right-[16.5%] sm:top-[73%] sm:mx-0 sm:mt-0 sm:w-[35%]"
