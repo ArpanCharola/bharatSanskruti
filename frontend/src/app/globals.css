@@ -284,3 +284,48 @@ p { text-wrap: pretty; }
   .sewn::after { content: ""; position: absolute; inset: 9px; border: 2px dashed currentColor; opacity: 0.55; pointer-events: none; }
   .sewn.bg-neel::after, .sewn.bg-rani::after { border-color: #fff; }
 }
+
+/* ---------- The team, sewn from cloth ---------- */
+@layer components {
+  .alive { display: block; width: min(100%, 27rem); cursor: pointer; position: relative; }
+  .alive:focus-visible { outline: 4px solid #fff; outline-offset: 6px; }
+  .alive svg { display: block; width: 100%; height: auto; overflow: visible; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .unsewn .tp-sew { opacity: 0; }
+  .sewn-in .tp-sew { animation: tp-sew 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--at) both; }
+  .tp-wheel { animation: tp-turn 70s linear infinite; }
+  .tp-thread { animation: tp-thread 2.4s linear infinite; }
+  .tp-breathe { animation: tp-breathe 4.2s ease-in-out infinite; }
+  .tp-head { animation: tp-nod 7s ease-in-out infinite; }
+  .tp-blink { animation: tp-blink 4.6s linear infinite; }
+  .tp-glint { animation: tp-glint 5.6s ease-in-out var(--d) infinite; }
+  .tp-weft { animation: tp-weft 9s linear var(--d) infinite; }
+  .tp-shuttle { animation: tp-shuttle 9s linear infinite; }
+  .tp-tale { animation: tp-tale 6s ease-in-out var(--d) infinite; }
+  .tp-flame { animation: tp-flame 0.9s ease-in-out infinite; }
+  .tp-flag { animation: tp-flag 1.4s ease-in-out infinite; }
+  .tp-wave { transition: transform 0.5s ease-in-out; }
+  .alive[data-hello] .tp-wave { animation: tp-wave 2.6s ease-in-out both; }
+  .alive[data-hello] .tp-brows { animation: tp-brows 2.6s ease-in-out both; }
+  .resting :is(g, path) { animation-play-state: paused; }
+}
+@keyframes tp-sew {
+  0% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); }
+  35% { opacity: 1; }
+  100% { opacity: 1; transform: translate(0px, 0px) rotate(0deg); }
+}
+@keyframes tp-turn { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes tp-thread { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -44; } }
+@keyframes tp-breathe { 0% { transform: translate(0px, 0px); } 50% { transform: translate(0px, -5px); } 100% { transform: translate(0px, 0px); } }
+@keyframes tp-nod { 0% { transform: rotate(-2deg); } 50% { transform: rotate(2.6deg); } 100% { transform: rotate(-2deg); } }
+@keyframes tp-blink { 0% { transform: scale(1, 1); } 91% { transform: scale(1, 1); } 94% { transform: scale(1, 0.08); } 97% { transform: scale(1, 1); } 100% { transform: scale(1, 1); } }
+@keyframes tp-glint { 0% { opacity: 0; } 8% { opacity: 1; } 22% { opacity: 0; } 100% { opacity: 0; } }
+/* A gap runs along the warp, and the shuttle fills it. */
+@keyframes tp-weft { 0% { opacity: 0; } 3% { opacity: 1; } 88% { opacity: 1; } 92% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes tp-shuttle { 0% { transform: translate(0px, 0px); } 31% { transform: translate(400px, 0px); } 62% { transform: translate(400px, 0px); } 82% { transform: translate(0px, 0px); } 100% { transform: translate(0px, 0px); } }
+@keyframes tp-tale { 0% { transform: translate(0px, 0px) scale(1, 1); } 8% { transform: translate(0px, -7px) scale(1.12, 1.12); } 24% { transform: translate(0px, -7px) scale(1.12, 1.12); } 34% { transform: translate(0px, 0px) scale(1, 1); } 100% { transform: translate(0px, 0px) scale(1, 1); } }
+@keyframes tp-flame { 0% { transform: scale(1, 1); } 40% { transform: scale(0.9, 1.12); } 70% { transform: scale(1.06, 0.95); } 100% { transform: scale(1, 1); } }
+@keyframes tp-flag { 0% { transform: scale(1, 1); } 50% { transform: scale(0.72, 1.05); } 100% { transform: scale(1, 1); } }
+@keyframes tp-wave { 0% { transform: rotate(0deg); } 22% { transform: rotate(70deg); } 36% { transform: rotate(48deg); } 50% { transform: rotate(74deg); } 64% { transform: rotate(48deg); } 78% { transform: rotate(70deg); } 100% { transform: rotate(0deg); } }
+@keyframes tp-brows { 0% { transform: translate(0px, 0px); } 20% { transform: translate(0px, -7px); } 80% { transform: translate(0px, -7px); } 100% { transform: translate(0px, 0px); } }
