@@ -58,15 +58,15 @@ The repo's `render.yaml` defines the service, so Render configures it for you.
 ## Step 4 — Frontend on Vercel
 
 1. Vercel → **Add New… → Project** → import this repo.
-2. **Root Directory:** set to **`frontend`** (click *Edit* next to Root Directory and pick the `frontend` folder). Framework preset auto-detects **Vite**.
+2. **Root Directory:** set to **`frontend`** (click *Edit* next to Root Directory and pick the `frontend` folder). `frontend/vercel.json` sets the framework to **Next.js**.
 3. Expand **Environment Variables** and add:
    - **Name:** `VITE_API_BASE_URL`
    - **Value:** your Render backend URL from Step 3 (e.g. `https://bharatsanskriti-api.onrender.com`) — no trailing slash.
 4. **Deploy**. When done, you get a URL like `https://bharat-sanskriti.vercel.app`.
 
-`frontend/vercel.json` already adds the SPA rewrite so client-side routes (`/festivals/holi`, etc.) don't 404 on refresh.
+Every page has its own address, so `/festivals/holi` and the rest work on refresh.
 
-> If you ever change `VITE_API_BASE_URL`, you must **redeploy** — Vite bakes env vars in at build time, not runtime.
+> If you ever change `VITE_API_BASE_URL`, you must **redeploy**: the value is read at build time, not runtime. The newer name, `NEXT_PUBLIC_API_BASE_URL`, works too.
 
 ---
 
@@ -76,7 +76,7 @@ The backend currently accepts requests from any origin. To restrict it to your l
 [backend/server.js](backend/server.js) where it says `app.use(cors());`:
 
 ```js
-app.use(cors({ origin: ["https://your-app.vercel.app", "http://localhost:5173"] }));
+app.use(cors({ origin: ["https://your-app.vercel.app", "http://localhost:3000"] }));
 ```
 
 Commit + push → Render auto-redeploys. (Optional — the open version also works.)
@@ -93,7 +93,7 @@ Commit + push → Render auto-redeploys. (Optional — the open version also wor
 ---
 
 ## Notes
-- **Chatbot:** left as-is (Botpress webchat embedded in `frontend/index.html`). Free at portfolio
+- **Chatbot:** left as-is (Botpress webchat loaded by `frontend/src/components/Chatur.tsx`). Free at portfolio
   traffic (500 msgs + $5 AI credit/month). No backend involvement.
 - **Local dev DNS fix:** `backend/server.js` points Node's DNS resolver at public DNS when the
   system resolver is misconfigured (a Windows quirk that broke `mongodb+srv`). No-op on Render/Linux.

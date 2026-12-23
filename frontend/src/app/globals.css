@@ -1,0 +1,286 @@
+@import "tailwindcss";
+@import "./cloth.css";
+
+@theme {
+  --color-*: initial;
+  --color-chuna: #ffffff;
+  --color-kajal: #14163a;
+  --color-neel: #23307e;
+  --color-rani: #d6196b;
+  --color-haldi: #f5b301;
+  --color-kesar: #ee6c1a;
+  --color-manjistha: #b5202b;
+  --color-mor: #0f7c8f;
+  --color-jamun: #5b2a78;
+  --color-gulabi: #f9c2d3;
+  --color-aasmani: #a9d6e5;
+  --color-ash: #55587c;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--font-laila), Georgia, serif;
+  --font-body: var(--font-mukta), "Nirmala UI", sans-serif;
+
+  --breakpoint-xs: 26rem;
+  --ease-loom: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  --gutter: clamp(1.1rem, 4.4vw, 4.5rem);
+  --nav: 4.25rem;
+  --strip: 10px;
+}
+
+html {
+  background: #fff;
+  color: var(--color-kajal);
+  scroll-padding-top: calc(var(--nav) + 2rem);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  min-width: 320px;
+  overflow-x: clip;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+::selection { background: var(--color-haldi); color: var(--color-kajal); }
+:focus-visible {
+  outline: 3px solid var(--color-rani);
+  outline-offset: 3px;
+}
+.on-dye :focus-visible, .on-dye:focus-visible { outline-color: #fff; }
+
+@layer components {
+  .wrap { padding-inline: var(--gutter); }
+  .title-xl { font-size: clamp(2.9rem, 8vw, 7.6rem); line-height: 0.98; }
+  .title-lg { font-size: clamp(2.2rem, 5vw, 4.4rem); }
+  .title-md { font-size: clamp(1.5rem, 2.3vw, 2.1rem); line-height: 1.12; }
+  .lede { font-size: clamp(1.12rem, 1.5vw, 1.38rem); line-height: 1.55; }
+
+  /* A cloth label: solid dye, with the running stitch that holds it on. */
+  .label-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.7rem 1.7rem;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.2;
+    background: var(--btn, var(--color-kajal));
+    color: var(--btn-ink, #fff);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.35s var(--ease-loom), box-shadow 0.35s var(--ease-loom);
+  }
+  .label-btn::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1.5px dashed currentColor;
+    opacity: 0.75;
+    transition: inset 0.35s var(--ease-loom);
+  }
+  .label-btn:hover:not(:disabled) { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--btn-shade, rgb(20 22 58 / 0.22)); }
+  .label-btn:hover:not(:disabled)::before { inset: 7px; }
+  .label-btn:active:not(:disabled) { transform: none; box-shadow: none; }
+  .label-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-haldi { --btn: var(--color-haldi); --btn-ink: var(--color-kajal); }
+  .btn-rani { --btn: var(--color-rani); }
+  .btn-white { --btn: #fff; --btn-ink: var(--color-kajal); }
+  .btn-bare { --btn: transparent; --btn-ink: currentColor; }
+  .btn-bare::before { inset: 0; opacity: 1; }
+
+  /* Links underlined with thread. */
+  .thread {
+    background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px) 0 100% / 200% 1.5px no-repeat;
+    padding-bottom: 0.18em;
+    transition: background-position 0.6s var(--ease-loom);
+  }
+  .thread:hover, a:hover .thread, .thread[aria-current] { background-position: 100% 100%; }
+  /* The same, but sewn in only when pointed at or chosen: menus, tabs, filters. */
+  .thread-quiet {
+    background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px) 0 100% / 0% 2px no-repeat;
+    padding-bottom: 0.18em;
+    transition: background-size 0.5s var(--ease-loom);
+  }
+  a:hover > .thread-quiet, button:hover > .thread-quiet, [aria-current] > .thread-quiet, [aria-pressed="true"] > .thread-quiet { background-size: 100% 2px; }
+  .seam { height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 16px); }
+
+  /* Edges cut with pinking shears. */
+  .pinked-b {
+    --t: 16px;
+    mask:
+      conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / var(--t) calc(var(--t) / 2) repeat-x,
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--t) / 2 + 0.5px) no-repeat;
+  }
+  .pinked-t {
+    --t: 16px;
+    mask:
+      conic-gradient(from 135deg at top, #000 90deg, #0000 0) top / var(--t) calc(var(--t) / 2) repeat-x,
+      linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--t) / 2 + 0.5px) no-repeat;
+  }
+  .pinked-y {
+    --t: 14px;
+    mask:
+      conic-gradient(from 135deg at top, #000 90deg, #0000 0) top / var(--t) calc(var(--t) / 2) repeat-x,
+      conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / var(--t) calc(var(--t) / 2) repeat-x,
+      linear-gradient(#000 0 0) center / 100% calc(100% - var(--t) + 1px) no-repeat;
+  }
+  /* A toran's row of mango leaves along the bottom. */
+  .scallop-b {
+    --s: 25%;
+    mask:
+      radial-gradient(50% 100% at top, #000 98%, #0000) bottom left / var(--s) 26px repeat-x,
+      linear-gradient(#000 0 0) top / 100% calc(100% - 25px) no-repeat;
+  }
+
+  .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .field {
+    width: 100%;
+    min-height: 3.1rem;
+    border: 1.5px solid var(--color-kajal);
+    background: #fff;
+    color: var(--color-kajal);
+    padding: 0.6rem 0.9rem;
+    font-size: 1.05rem;
+  }
+  .field::placeholder { color: var(--color-ash); opacity: 1; }
+  .field:disabled { background: #eef0f7; color: var(--color-ash); }
+  select.field { appearance: none; padding-right: 2.4rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%2314163a' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.9rem center; }
+}
+
+@layer components {
+  /* ---------- Cards ---------- */
+  .swatch { display: flex; flex-direction: column; position: relative; }
+  .swatch .pic { position: relative; overflow: hidden; background: #e9ebf5; }
+  .swatch .pic img { transition: scale 0.9s var(--ease-loom); }
+  .swatch .edge { height: 16px; --weave: 0.62; transition: height 0.45s var(--ease-loom); margin-top: -1px; }
+  .swatch:hover .pic img { scale: 1.05; }
+  .swatch:hover .edge, .swatch:focus-visible .edge { height: 34px; }
+  .swatch .under { transition: translate 0.45s var(--ease-loom); }
+
+  /* Photographs are framed on cloth, never stretched past what the file can hold. */
+  .mat { position: relative; overflow: clip; display: grid; place-items: center; padding: clamp(1.4rem, 5vw, 4.5rem); --weave: 1.7; }
+  .mat figure { position: relative; background: #fff; padding: clamp(6px, 0.8vw, 12px); box-shadow: 0 18px 40px -14px rgb(20 22 58 / 0.55); max-width: 100%; }
+  .mat img { display: block; width: 100%; height: auto; }
+
+  /* ---------- Map ---------- */
+  .quilt { display: block; width: 100%; height: auto; overflow: visible; }
+  .quilt a, .quilt [role="link"] { cursor: pointer; outline: none; }
+  .quilt .seams { fill: none; stroke: #fff; stroke-width: 2.4; stroke-dasharray: 10 7; stroke-linejoin: round; pointer-events: none; }
+  .quilt .rim { fill: none; stroke: var(--color-kajal); stroke-width: 5; stroke-linejoin: round; }
+  .quilt .hit { fill: transparent; stroke: transparent; stroke-width: 14; stroke-linejoin: round; }
+  .quilt a:focus-visible .hit { stroke: var(--color-rani); }
+  .quilt .lifted { pointer-events: none; }
+  .quilt .lifted > g { animation: lift 0.4s var(--ease-loom) both; }
+  @keyframes lift { from { transform: none; } to { transform: translate(-10px, -18px); } }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 760px) {
+    .quilt.sewing .patch { animation: sew 1.25s var(--ease-loom) both; animation-delay: var(--d); }
+  }
+  @keyframes sew {
+    from { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); }
+    35% { opacity: 1; }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Hanging saris ---------- */
+  .sari { position: relative; display: flex; flex-direction: column; transform-origin: 50% 0; transition: padding-bottom 0.7s var(--ease-loom); }
+  .sari .fall { height: clamp(8rem, 17vw, 17rem); --weave: 1.5; border-bottom: 1.9rem solid var(--ground); transition: height 0.8s var(--ease-loom); }
+  @media (hover: hover) {
+    .sari:hover .fall, .sari:focus-visible .fall { height: clamp(11rem, 22vw, 22rem); }
+  }
+}
+
+/* ---------- Scroll motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% cover 22%; }
+    .unroll { animation: unroll linear both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
+    .drift img { animation: drift linear both; animation-timeline: view(); }
+    .draw { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
+    .hang { animation: hang linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+  .turn { animation: turn 90s linear infinite; transform-origin: center; }
+  .sweep { animation: turn 7s linear infinite; }
+}
+@keyframes rise { from { opacity: 0; translate: 0 46px; } to { opacity: 1; translate: 0 0; } }
+@keyframes unroll { from { clip-path: inset(0 0 88% 0); } to { clip-path: inset(0 0 -4% 0); } }
+@keyframes drift { from { translate: 0 -7%; } to { translate: 0 7%; } }
+@keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+@keyframes hang { from { translate: 0 -34px; } to { translate: 0 0; } }
+@keyframes turn { to { rotate: 360deg; } }
+
+/* ---------- Page changes: the photograph travels, the page follows ---------- */
+::view-transition-group(.photo-move) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(root) { animation-duration: 0.14s; }
+::view-transition-new(root) { animation-duration: 0.26s; }
+::view-transition-group(site-header) { animation: none; z-index: 10; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Chatur, kept to a tasteful size ---------- */
+.bpFabWrapper { width: 56px !important; height: 56px !important; bottom: 20px !important; right: 20px !important; }
+.bpFab { width: 56px !important; height: 56px !important; }
+.bpWebchat {
+  width: min(380px, calc(100vw - 32px)) !important;
+  height: min(600px, calc(100vh - 120px)) !important;
+  max-height: calc(100vh - 120px) !important;
+  bottom: 88px !important;
+  right: 20px !important;
+}
+@media (max-width: 480px) {
+  .bpFabWrapper { bottom: 16px !important; right: 16px !important; }
+  .bpWebchat {
+    width: calc(100vw - 24px) !important;
+    height: calc(100vh - 96px) !important;
+    max-height: calc(100vh - 96px) !important;
+    right: 12px !important;
+    bottom: 80px !important;
+  }
+}
+
+@layer components {
+  /* ---------- Festivals on a string ---------- */
+  .toran-row::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)) auto; height: 3px; background: var(--color-kajal); }
+  .bunting { position: relative; padding-top: 2.4rem; transform-origin: 50% 0; }
+  .bunting .strings { position: absolute; top: 0; left: 14%; right: 14%; height: 2.4rem; border-inline: 3px solid var(--color-kajal); }
+  @media (min-width: 1024px) {
+    .toran-row:nth-child(3n + 2) .bunting { padding-top: 6.5rem; }
+    .toran-row:nth-child(3n + 2) .strings { height: 6.5rem; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .bunting:hover { animation: sway 1.5s ease-in-out; }
+  }
+  @keyframes sway { 20% { rotate: 1.6deg; } 50% { rotate: -1.1deg; } 78% { rotate: 0.5deg; } }
+}
+
+/* ---------- Waiting ---------- */
+.sewing-line { height: 4px; max-width: 34rem; background: repeating-linear-gradient(90deg, var(--color-rani) 0 16px, transparent 16px 25px); }
+@media (prefers-reduced-motion: no-preference) {
+  .sewing-line { animation: sewing 1.6s var(--ease-loom) infinite; }
+}
+@keyframes sewing { from { clip-path: inset(0 100% 0 0); } 70%, to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .patch-in { animation: patch-in 0.9s var(--ease-loom) both; }
+}
+@keyframes patch-in { from { opacity: 0; transform: translateY(40px) rotate(-7deg) scale(0.94); } }
+
+@layer components {
+  /* A patch held down with running stitch just inside its edge. */
+  .sewn::after { content: ""; position: absolute; inset: 9px; border: 2px dashed currentColor; opacity: 0.55; pointer-events: none; }
+  .sewn.bg-neel::after, .sewn.bg-rani::after { border-color: #fff; }
+}

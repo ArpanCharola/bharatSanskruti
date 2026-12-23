@@ -48,7 +48,7 @@ Bharat Sanskriti is a comprehensive digital platform designed to bridge the gap 
 
 | Layer | Technology | Purpose |
 |:---:|:---|:---|
-| **Frontend** | React.js, Tailwind CSS, Framer Motion | Responsive UI with smooth animations |
+| **Frontend** | Next.js, React, TypeScript, Tailwind CSS | Responsive UI with fast, prebuilt pages |
 | **Backend** | Node.js, Express.js | RESTful APIs and business logic |
 | **Database** | MongoDB Atlas | Scalable cloud database |
 | **AI Integration** | BotPress | Conversational AI chatbot |
@@ -56,7 +56,7 @@ Bharat Sanskriti is a comprehensive digital platform designed to bridge the gap 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js (v14 or higher)
+- Node.js (v22.18 or higher)
 - npm
 - MongoDB Atlas account
 - BotPress API credentials
@@ -98,7 +98,7 @@ Bharat Sanskriti is a comprehensive digital platform designed to bridge the gap 
    npm install
    npm run dev
    ```
-   The frontend will run on `http://localhost:5173`
+   The frontend will run on `http://localhost:3000`. It shows a saved copy of the records when the backend or database is off.
 
 ---
 
@@ -106,14 +106,13 @@ Bharat Sanskriti is a comprehensive digital platform designed to bridge the gap 
 
 ```
 bharatSanskriti/
-├── frontend/                 # React + Vite frontend application
+├── frontend/                 # Next.js frontend application
 │   ├── src/
 │   │   ├── components/      # Reusable React components
-│   │   ├── pages/           # Page components
-│   │   ├── assets/          # Images and static files
-│   │   └── App.jsx
-│   ├── public/
-│   ├── index.html
+│   │   ├── app/             # One folder per page
+│   │   ├── data/            # Saved copy of the records
+│   │   └── lib/             # Data loading, sign-in and fabrics
+│   ├── public/              # Photos and static files
 │   └── package.json
 ├── backend/                  # Node.js + Express API server
 │   ├── models/              # MongoDB schemas

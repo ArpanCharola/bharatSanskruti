@@ -1,0 +1,254 @@
+[
+ {
+  "slug": "andhra-pradesh",
+  "name": "Andhra Pradesh",
+  "tagline": "The Kohinoor of India",
+  "cover": "/states/andhra-pradesh.jpg",
+  "ut": false
+ },
+ {
+  "slug": "arunachal-pradesh",
+  "name": "Arunachal Pradesh",
+  "tagline": "The Land of the Dawn-Lit Mountains",
+  "cover": "/states/arunachal-pradesh.jpg",
+  "ut": false
+ },
+ {
+  "slug": "assam",
+  "name": "Assam",
+  "tagline": "The Land of One-Horned Rhinoceros",
+  "cover": "/states/assam.jpg",
+  "ut": false
+ },
+ {
+  "slug": "bihar",
+  "name": "Bihar",
+  "tagline": "Land of Monasteries",
+  "cover": "/states/bihar.jpg",
+  "ut": false
+ },
+ {
+  "slug": "chhattisgarh",
+  "name": "Chhattisgarh",
+  "tagline": "The Rice Bowl of India",
+  "cover": "/states/chhatisgarh.jpg",
+  "ut": false
+ },
+ {
+  "slug": "goa",
+  "name": "Goa",
+  "tagline": "The Pearl of the Orient",
+  "cover": "/states/goa.jpg",
+  "ut": false
+ },
+ {
+  "slug": "gujarat",
+  "name": "Gujarat",
+  "tagline": "The Land of Legends",
+  "cover": "/states/gujarat.jpg",
+  "ut": false
+ },
+ {
+  "slug": "haryana",
+  "name": "Haryana",
+  "tagline": "The Home of Gods",
+  "cover": "/states/haryana.jpg",
+  "ut": false
+ },
+ {
+  "slug": "himachal-pradesh",
+  "name": "Himachal Pradesh",
+  "tagline": "The Valley of Gods",
+  "cover": "/states/himachal-pradesh.jpg",
+  "ut": false
+ },
+ {
+  "slug": "jharkhand",
+  "name": "Jharkhand",
+  "tagline": "The Land of Forests",
+  "cover": "/states/jharkhand.jpg",
+  "ut": false
+ },
+ {
+  "slug": "karnataka",
+  "name": "Karnataka",
+  "tagline": "One State, Many Worlds",
+  "cover": "/states/karnataka.jpg",
+  "ut": false
+ },
+ {
+  "slug": "kerala",
+  "name": "Kerala",
+  "tagline": "God's Own Country",
+  "cover": "/states/kerala.jpg",
+  "ut": false
+ },
+ {
+  "slug": "madhya-pradesh",
+  "name": "Madhya Pradesh",
+  "tagline": "The Heart of Incredible India",
+  "cover": "/states/madhya-pradesh.jpg",
+  "ut": false
+ },
+ {
+  "slug": "maharashtra",
+  "name": "Maharashtra",
+  "tagline": "The Gateway of India",
+  "cover": "/states/maharashtra.jpg",
+  "ut": false
+ },
+ {
+  "slug": "manipur",
+  "name": "Manipur",
+  "tagline": "The Land of Jewels",
+  "cover": "/states/manipur.jpg",
+  "ut": false
+ },
+ {
+  "slug": "meghalaya",
+  "name": "Meghalaya",
+  "tagline": "The Abode of Clouds",
+  "cover": "/states/meghalaya.jpg",
+  "ut": false
+ },
+ {
+  "slug": "mizoram",
+  "name": "Mizoram",
+  "tagline": "The Land of Blue Mountains",
+  "cover": "/states/mizoram.jpg",
+  "ut": false
+ },
+ {
+  "slug": "nagaland",
+  "name": "Nagaland",
+  "tagline": "The Falcon Capital of the World",
+  "cover": "/states/nagaland.jpg",
+  "ut": false
+ },
+ {
+  "slug": "odisha",
+  "name": "Odisha",
+  "tagline": "India's Best Kept Secret",
+  "cover": "/states/odisha.jpg",
+  "ut": false
+ },
+ {
+  "slug": "punjab",
+  "name": "Punjab",
+  "tagline": "The Land of Five Rivers",
+  "cover": "/states/punjab.jpg",
+  "ut": false
+ },
+ {
+  "slug": "rajasthan",
+  "name": "Rajasthan",
+  "tagline": "The Land of Kings",
+  "cover": "/states/rajasthan.jpg",
+  "ut": false
+ },
+ {
+  "slug": "sikkim",
+  "name": "Sikkim",
+  "tagline": "The Land of Peace",
+  "cover": "/states/sikkim.jpg",
+  "ut": false
+ },
+ {
+  "slug": "tamil-nadu",
+  "name": "Tamil Nadu",
+  "tagline": "The Land of Tamils",
+  "cover": "/states/tamilnadu.jpg",
+  "ut": false
+ },
+ {
+  "slug": "telangana",
+  "name": "Telangana",
+  "tagline": "The New State of India",
+  "cover": "/states/telangana.jpg",
+  "ut": false
+ },
+ {
+  "slug": "tripura",
+  "name": "Tripura",
+  "tagline": "The Queen of Hills",
+  "cover": "/states/tripura.jpg",
+  "ut": false
+ },
+ {
+  "slug": "uttar-pradesh",
+  "name": "Uttar Pradesh",
+  "tagline": "The Land of Greatness",
+  "cover": "/states/uttar-pradesh.jpeg",
+  "ut": false
+ },
+ {
+  "slug": "uttarakhand",
+  "name": "Uttarakhand",
+  "tagline": "The Land of Gods",
+  "cover": "/states/uttrakhand.jpg",
+  "ut": false
+ },
+ {
+  "slug": "west-bengal",
+  "name": "West Bengal",
+  "tagline": "The Soul of India",
+  "cover": "/states/west-bengal.jpg",
+  "ut": false
+ },
+ {
+  "slug": "andaman-and-nicobar-islands",
+  "name": "Andaman and Nicobar Islands",
+  "tagline": "Emerald Islands",
+  "cover": "/uts/andaman-and-nicobar.jpg",
+  "ut": true
+ },
+ {
+  "slug": "chandigarh",
+  "name": "Chandigarh",
+  "tagline": "The City Beautiful",
+  "cover": "/uts/chandigarh.jpg",
+  "ut": true
+ },
+ {
+  "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+  "name": "Dadra and Nagar Haveli and Daman and Diu",
+  "tagline": "The Land of Ancient Culture",
+  "cover": "/uts/dadra-nagar-haveli-daman-diu.jpg",
+  "ut": true
+ },
+ {
+  "slug": "delhi",
+  "name": "Delhi",
+  "tagline": "The Heart of India",
+  "cover": "/uts/delhi.jpg",
+  "ut": true
+ },
+ {
+  "slug": "jammu-and-kashmir",
+  "name": "Jammu and Kashmir",
+  "tagline": "Paradise on Earth",
+  "cover": "/uts/jammu-kashmir.jpg",
+  "ut": true
+ },
+ {
+  "slug": "lakshadweep",
+  "name": "Lakshadweep",
+  "tagline": "The Jewel of the Arabian Sea",
+  "cover": "/uts/lakshadweep.jpg",
+  "ut": true
+ },
+ {
+  "slug": "puducherry",
+  "name": "Puducherry",
+  "tagline": "The French Riviera of the East",
+  "cover": "/uts/pondicherry.jpg",
+  "ut": true
+ },
+ {
+  "slug": "ladakh",
+  "name": "Ladakh",
+  "tagline": "The Land of High Passes",
+  "cover": "/uts/ladakh.jpg",
+  "ut": true
+ }
+]
