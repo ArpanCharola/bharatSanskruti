@@ -130,7 +130,7 @@ export default function Page() {
               <div className="relative aspect-[16/10] w-full overflow-hidden lg:aspect-[21/10] lg:w-[68%]">
                 <Photo src={s.image} alt={s.name} sizes="(min-width: 1024px) 68vw, 100vw" />
               </div>
-              <div className="px-[var(--gutter)] lg:w-[32%] lg:px-0 lg:pb-3">
+              <div className={`px-[var(--gutter)] lg:w-[32%] lg:pb-3 ${i % 2 ? "lg:pr-0" : "lg:pl-0"}`}>
                 <h3 className="text-[clamp(2rem,3.4vw,3.2rem)]">{s.name}</h3>
                 <p className="mt-3 max-w-[32ch] text-lg text-ash">{s.description}</p>
               </div>

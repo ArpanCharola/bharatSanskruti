@@ -30,7 +30,7 @@ export function Entry({ kind, slug, name, media, cloth, back, link, linkLabel = 
   return (
     <>
       <article className="lg:grid lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
-        <div className={`mat cloth-${cloth} lg:min-h-[calc(100svh-var(--nav)-var(--strip))]`}>
+        <div className={`mat cloth-${cloth} lg:items-start lg:min-h-[calc(100svh-var(--nav)-var(--strip))]`}>
           <div className="w-full lg:sticky lg:top-[calc(var(--nav)+3rem)]" style={{ maxWidth: `min(${show}px, calc(72svh * ${(w / h).toFixed(3)}))` }}>
             {media && (
               <figure>
