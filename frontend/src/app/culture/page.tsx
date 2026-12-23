@@ -40,13 +40,13 @@ export default function Page() {
       </section>
 
       {/* Festivals: hung on a string */}
-      <section className="py-16 lg:py-24">
+      <section className="overflow-x-clip py-16 lg:py-24">
         <Head title="Festivals & Celebrations">
           From the colorful streets of Holi to the radiant lights of Diwali, India’s festivals are a reflection of its spiritual and community life.
         </Head>
-        <ul className="mt-14 grid gap-y-14 sm:grid-cols-3">
+        <ul className="wrap mt-14 grid gap-x-[clamp(1.2rem,4vw,4rem)] gap-y-14 sm:grid-cols-3">
           {festivals.map((f, i) => (
-            <li key={f.name} className="toran-row relative px-[clamp(1rem,2.4vw,2.8rem)]">
+            <li key={f.name} className="toran-row relative">
               <div className="bunting">
                 <span className="strings" aria-hidden="true" />
                 <div className={`scallop-b cloth-${["festivals", "traditions", "west-bengal"][i]} px-3 pb-10 pt-3`}>

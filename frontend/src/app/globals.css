@@ -254,7 +254,7 @@ p { text-wrap: pretty; }
 
 @layer components {
   /* ---------- Festivals on a string ---------- */
-  .toran-row::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--color-kajal); }
+  .toran-row::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)) auto; height: 3px; background: var(--color-kajal); }
   .bunting { position: relative; padding-top: 2.4rem; transform-origin: 50% 0; }
   .bunting .strings { position: absolute; top: 0; left: 14%; right: 14%; height: 2.4rem; border-inline: 3px solid var(--color-kajal); }
   @media (min-width: 1024px) {
