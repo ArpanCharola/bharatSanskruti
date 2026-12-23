@@ -196,7 +196,7 @@ p { text-wrap: pretty; }
 
   /* ---------- Hanging saris ---------- */
   .sari { position: relative; display: flex; flex-direction: column; transform-origin: 50% 0; transition: padding-bottom 0.7s var(--ease-loom); }
-  .sari .fall { height: clamp(8rem, 17vw, 17rem); --weave: 1.5; transition: height 0.8s var(--ease-loom); }
+  .sari .fall { height: clamp(8rem, 17vw, 17rem); --weave: 1.5; border-bottom: 1.9rem solid var(--ground); transition: height 0.8s var(--ease-loom); }
   @media (hover: hover) {
     .sari:hover .fall, .sari:focus-visible .fall { height: clamp(11rem, 22vw, 22rem); }
   }
