@@ -68,7 +68,7 @@ export function RiskMap() {
             <button key={l} type="button" onClick={() => choose(l)} aria-pressed={only === l} className="flex min-h-11 cursor-pointer items-center gap-2.5 text-lg font-medium aria-pressed:text-rani">
               {l === "Safe" && <span className="size-3.5 rounded-full bg-neel" aria-hidden="true" />}
               {l === "At Risk" && <span className="size-3.5 rotate-45 bg-rani" aria-hidden="true" />}
-              <span className="thread" aria-current={only === l || undefined}>{l || "All"}</span>
+              <span className="thread-quiet">{l || "All"}</span>
             </button>
           ))}
         </div>

@@ -107,6 +107,13 @@ p { text-wrap: pretty; }
     transition: background-position 0.6s var(--ease-loom);
   }
   .thread:hover, a:hover .thread, .thread[aria-current] { background-position: 100% 100%; }
+  /* The same, but sewn in only when pointed at or chosen: menus, tabs, filters. */
+  .thread-quiet {
+    background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px) 0 100% / 0% 2px no-repeat;
+    padding-bottom: 0.18em;
+    transition: background-size 0.5s var(--ease-loom);
+  }
+  a:hover > .thread-quiet, button:hover > .thread-quiet, [aria-current] > .thread-quiet, [aria-pressed="true"] > .thread-quiet { background-size: 100% 2px; }
   .seam { height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 16px); }
 
   /* Edges cut with pinking shears. */
@@ -152,45 +159,47 @@ p { text-wrap: pretty; }
   select.field { appearance: none; padding-right: 2.4rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%2314163a' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.9rem center; }
 }
 
-/* ---------- Cards ---------- */
-.swatch { display: flex; flex-direction: column; position: relative; }
-.swatch .pic { position: relative; overflow: hidden; background: #e9ebf5; }
-.swatch .pic img { transition: scale 0.9s var(--ease-loom); }
-.swatch .edge { height: 16px; --weave: 0.62; transition: height 0.45s var(--ease-loom); margin-top: -1px; }
-.swatch:hover .pic img { scale: 1.05; }
-.swatch:hover .edge, .swatch:focus-visible .edge { height: 34px; }
-.swatch .under { transition: translate 0.45s var(--ease-loom); }
+@layer components {
+  /* ---------- Cards ---------- */
+  .swatch { display: flex; flex-direction: column; position: relative; }
+  .swatch .pic { position: relative; overflow: hidden; background: #e9ebf5; }
+  .swatch .pic img { transition: scale 0.9s var(--ease-loom); }
+  .swatch .edge { height: 16px; --weave: 0.62; transition: height 0.45s var(--ease-loom); margin-top: -1px; }
+  .swatch:hover .pic img { scale: 1.05; }
+  .swatch:hover .edge, .swatch:focus-visible .edge { height: 34px; }
+  .swatch .under { transition: translate 0.45s var(--ease-loom); }
 
-/* Photographs are framed on cloth, never stretched past what the file can hold. */
-.mat { position: relative; display: grid; place-items: center; padding: clamp(1.4rem, 5vw, 4.5rem); --weave: 1.7; }
-.mat figure { position: relative; background: #fff; padding: clamp(6px, 0.8vw, 12px); box-shadow: 0 18px 40px -14px rgb(20 22 58 / 0.55); max-width: 100%; }
-.mat img { display: block; width: 100%; height: auto; }
+  /* Photographs are framed on cloth, never stretched past what the file can hold. */
+  .mat { position: relative; display: grid; place-items: center; padding: clamp(1.4rem, 5vw, 4.5rem); --weave: 1.7; }
+  .mat figure { position: relative; background: #fff; padding: clamp(6px, 0.8vw, 12px); box-shadow: 0 18px 40px -14px rgb(20 22 58 / 0.55); max-width: 100%; }
+  .mat img { display: block; width: 100%; height: auto; }
 
-/* ---------- Map ---------- */
-.quilt { display: block; width: 100%; height: auto; overflow: visible; }
-.quilt a, .quilt [role="link"] { cursor: pointer; outline: none; }
-.quilt .seams { fill: none; stroke: #fff; stroke-width: 2.4; stroke-dasharray: 10 7; stroke-linejoin: round; pointer-events: none; }
-.quilt .outline { fill: none; stroke: var(--color-kajal); stroke-width: 5; stroke-linejoin: round; }
-.quilt .hit { fill: transparent; stroke: transparent; stroke-width: 14; stroke-linejoin: round; }
-.quilt a:focus-visible .hit { stroke: var(--color-rani); }
-.quilt .lifted { pointer-events: none; }
-.quilt .lifted > g { animation: lift 0.4s var(--ease-loom) both; }
-@keyframes lift { from { transform: none; } to { transform: translate(-10px, -18px); } }
+  /* ---------- Map ---------- */
+  .quilt { display: block; width: 100%; height: auto; overflow: visible; }
+  .quilt a, .quilt [role="link"] { cursor: pointer; outline: none; }
+  .quilt .seams { fill: none; stroke: #fff; stroke-width: 2.4; stroke-dasharray: 10 7; stroke-linejoin: round; pointer-events: none; }
+  .quilt .rim { fill: none; stroke: var(--color-kajal); stroke-width: 5; stroke-linejoin: round; }
+  .quilt .hit { fill: transparent; stroke: transparent; stroke-width: 14; stroke-linejoin: round; }
+  .quilt a:focus-visible .hit { stroke: var(--color-rani); }
+  .quilt .lifted { pointer-events: none; }
+  .quilt .lifted > g { animation: lift 0.4s var(--ease-loom) both; }
+  @keyframes lift { from { transform: none; } to { transform: translate(-10px, -18px); } }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 760px) {
-  .quilt.sewing .patch { animation: sew 1.25s var(--ease-loom) both; animation-delay: var(--d); }
-}
-@keyframes sew {
-  from { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); }
-  35% { opacity: 1; }
-  to { opacity: 1; transform: none; }
-}
+  @media (prefers-reduced-motion: no-preference) and (min-width: 760px) {
+    .quilt.sewing .patch { animation: sew 1.25s var(--ease-loom) both; animation-delay: var(--d); }
+  }
+  @keyframes sew {
+    from { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); }
+    35% { opacity: 1; }
+    to { opacity: 1; transform: none; }
+  }
 
-/* ---------- Hanging saris ---------- */
-.sari { position: relative; display: flex; flex-direction: column; transform-origin: 50% 0; transition: padding-bottom 0.7s var(--ease-loom); }
-.sari .fall { height: clamp(8rem, 17vw, 17rem); --weave: 1.5; transition: height 0.8s var(--ease-loom); }
-@media (hover: hover) {
-  .sari:hover .fall, .sari:focus-visible .fall { height: clamp(11rem, 22vw, 22rem); }
+  /* ---------- Hanging saris ---------- */
+  .sari { position: relative; display: flex; flex-direction: column; transform-origin: 50% 0; transition: padding-bottom 0.7s var(--ease-loom); }
+  .sari .fall { height: clamp(8rem, 17vw, 17rem); --weave: 1.5; transition: height 0.8s var(--ease-loom); }
+  @media (hover: hover) {
+    .sari:hover .fall, .sari:focus-visible .fall { height: clamp(11rem, 22vw, 22rem); }
+  }
 }
 
 /* ---------- Scroll motion ---------- */
@@ -243,18 +252,20 @@ p { text-wrap: pretty; }
   }
 }
 
-/* ---------- Festivals on a string ---------- */
-.toran-row::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--color-kajal); }
-.bunting { position: relative; padding-top: 2.4rem; transform-origin: 50% 0; }
-.bunting .strings { position: absolute; top: 0; left: 14%; right: 14%; height: 2.4rem; border-inline: 3px solid var(--color-kajal); }
-@media (min-width: 1024px) {
-  .toran-row:nth-child(3n + 2) .bunting { padding-top: 6.5rem; }
-  .toran-row:nth-child(3n + 2) .strings { height: 6.5rem; }
+@layer components {
+  /* ---------- Festivals on a string ---------- */
+  .toran-row::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--color-kajal); }
+  .bunting { position: relative; padding-top: 2.4rem; transform-origin: 50% 0; }
+  .bunting .strings { position: absolute; top: 0; left: 14%; right: 14%; height: 2.4rem; border-inline: 3px solid var(--color-kajal); }
+  @media (min-width: 1024px) {
+    .toran-row:nth-child(3n + 2) .bunting { padding-top: 6.5rem; }
+    .toran-row:nth-child(3n + 2) .strings { height: 6.5rem; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .bunting:hover { animation: sway 1.5s ease-in-out; }
+  }
+  @keyframes sway { 20% { rotate: 1.6deg; } 50% { rotate: -1.1deg; } 78% { rotate: 0.5deg; } }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .bunting:hover { animation: sway 1.5s ease-in-out; }
-}
-@keyframes sway { 20% { rotate: 1.6deg; } 50% { rotate: -1.1deg; } 78% { rotate: 0.5deg; } }
 
 /* ---------- Waiting ---------- */
 .sewing-line { height: 4px; max-width: 34rem; background: repeating-linear-gradient(90deg, var(--color-rani) 0 16px, transparent 16px 25px); }
@@ -268,6 +279,8 @@ p { text-wrap: pretty; }
 }
 @keyframes patch-in { from { opacity: 0; transform: translateY(40px) rotate(-7deg) scale(0.94); } }
 
-/* A patch held down with running stitch just inside its edge. */
-.sewn::after { content: ""; position: absolute; inset: 9px; border: 2px dashed currentColor; opacity: 0.55; pointer-events: none; }
-.sewn.bg-neel::after, .sewn.bg-rani::after { border-color: #fff; }
+@layer components {
+  /* A patch held down with running stitch just inside its edge. */
+  .sewn::after { content: ""; position: absolute; inset: 9px; border: 2px dashed currentColor; opacity: 0.55; pointer-events: none; }
+  .sewn.bg-neel::after, .sewn.bg-rani::after { border-color: #fff; }
+}

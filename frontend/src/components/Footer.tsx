@@ -36,7 +36,7 @@ export function Footer() {
             {QUICK.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="inline-block py-1.5 text-lg">
-                  <span className="thread">{l.label}</span>
+                  <span className="thread-quiet">{l.label}</span>
                 </Link>
               </li>
             ))}
@@ -46,7 +46,7 @@ export function Footer() {
           <h3 className="text-xl text-haldi">Contact Us</h3>
           <p className="mt-4">
             <a href="mailto:arpantech1130@gmail.com" className="inline-block py-1.5 text-lg">
-              <span className="thread">arpantech1130@gmail.com</span>
+              <span className="thread-quiet">arpantech1130@gmail.com</span>
             </a>
           </p>
           <p className="mt-5 text-aasmani">Follow us</p>

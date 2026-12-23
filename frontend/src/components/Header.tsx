@@ -65,15 +65,15 @@ export function Header() {
   const account = user ? (
     <>
       <Link href="/profile" className="font-semibold">
-        <span className="thread">{user.username}</span>
+        <span className="thread-quiet">{user.username}</span>
       </Link>
       {user.role === "admin" && (
         <Link href="/admin" className="font-semibold">
-          <span className="thread">Admin Dashboard</span>
+          <span className="thread-quiet">Admin Dashboard</span>
         </Link>
       )}
       <button type="button" onClick={logout} className="cursor-pointer font-semibold text-manjistha">
-        <span className="thread">Logout</span>
+        <span className="thread-quiet">Logout</span>
       </button>
     </>
   ) : null;
@@ -89,7 +89,7 @@ export function Header() {
         <nav aria-label="Main" className="hidden items-center gap-[clamp(1rem,1.75vw,1.9rem)] text-[1.04rem] min-[1100px]:flex">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} aria-current={isHere(l.href) ? "page" : undefined} className="whitespace-nowrap py-2">
-              <span className={`thread ${isHere(l.href) ? "![background-position:100%_100%]" : ""}`}>{l.label}</span>
+              <span className="thread-quiet">{l.label}</span>
             </Link>
           ))}
           {account ?? (

@@ -89,7 +89,7 @@ export function Admin() {
       <div className="mt-8 flex flex-wrap gap-x-7 gap-y-1">
         {TABS.map((t) => (
           <button key={t} type="button" aria-pressed={t === tab} onClick={() => { if (t !== tab) { setTab(t); setRows(null); setError(""); } }} className="min-h-11 cursor-pointer text-xl font-medium capitalize aria-pressed:text-rani">
-            <span className="thread" aria-current={t === tab || undefined}>{t}</span>
+            <span className="thread-quiet">{t}</span>
           </button>
         ))}
       </div>

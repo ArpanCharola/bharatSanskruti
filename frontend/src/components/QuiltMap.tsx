@@ -49,12 +49,12 @@ function Patch({ id, slug }: { id: string; slug: string }) {
     <>
       <use href={href} fill={ground} />
       <use href={href} fill={fill} />
-      <use href={href} className="outline" />
+      <use href={href} className="rim" />
       <use href={href} className="seams" />
       {BUTTONS.has(slug) && (
         <>
           <circle {...spot(slug)} fill={ground} />
-          <circle {...spot(slug)} className="outline" style={{ fill }} />
+          <circle {...spot(slug)} className="rim" style={{ fill }} />
         </>
       )}
     </>

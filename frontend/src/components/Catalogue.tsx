@@ -89,7 +89,7 @@ function Shelf({ kind, cards, options, allLabel, chips = false, q, inside, page 
           <div className="flex flex-wrap gap-x-6 gap-y-2" role="group" aria-label={allLabel}>
             {["", ...options].map((o) => (
               <Link key={o} href={address({ in: o })} replace scroll={false} aria-current={inside === o ? "true" : undefined} className="py-2 text-lg font-medium aria-[current]:text-rani">
-                <span className="thread">{o || allLabel}</span>
+                <span className="thread-quiet">{o || allLabel}</span>
               </Link>
             ))}
           </div>
