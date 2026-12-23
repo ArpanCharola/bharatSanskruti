@@ -8,9 +8,9 @@ import atlas from "@/data/atlas.json";
 import sites from "@/data/map-sites.json";
 
 const SARIS = [
-  { href: "/heritages", title: "Heritage", desc: "Architectural marvels and historical treasures that tell the story of India.", dye: "bg-neel text-chuna", cloth: "heritage", drop: "lg:mt-0" },
-  { href: "/traditions", title: "Traditions", desc: "Age-old customs, art forms, and practices passed down for generations.", dye: "bg-rani text-chuna", cloth: "traditions", drop: "lg:mt-0" },
-  { href: "/festivals", title: "Festivals", desc: "Colorful celebrations uniting communities across the nation.", dye: "bg-haldi text-kajal", cloth: "festivals", drop: "lg:mt-0" },
+  { href: "/heritages", title: "Heritage", desc: "Architectural marvels and historical treasures that tell the story of India.", dye: "bg-neel text-chuna", cloth: "heritage" },
+  { href: "/traditions", title: "Traditions", desc: "Age-old customs, art forms, and practices passed down for generations.", dye: "bg-rani text-chuna", cloth: "traditions" },
+  { href: "/festivals", title: "Festivals", desc: "Colorful celebrations uniting communities across the nation.", dye: "bg-haldi text-kajal", cloth: "festivals" },
 ];
 
 export default function Home() {
@@ -94,11 +94,11 @@ export default function Home() {
           <div className="absolute inset-x-0 top-0 h-[3px] bg-kajal" aria-hidden="true" />
           <div className="wrap grid gap-x-[clamp(1rem,2.6vw,2.6rem)] gap-y-10 md:grid-cols-3">
             {SARIS.map((s) => (
-              <Link key={s.href} href={s.href} className={`sari hang group on-dye ${s.dye}`}>
+              <Link key={s.href} href={s.href} className="sari hang group on-dye">
                 <span className="absolute -top-1 left-[12%] h-5 w-2 bg-kajal" aria-hidden="true" />
                 <span className="absolute -top-1 right-[12%] h-5 w-2 bg-kajal" aria-hidden="true" />
                 <span className={`cloth-${s.cloth} h-7 [--weave:.8]`} aria-hidden="true" />
-                <span className="block grow px-[clamp(1.2rem,2.2vw,2.2rem)] pb-10 pt-12">
+                <span className={`block grow px-[clamp(1.2rem,2.2vw,2.2rem)] pb-10 pt-12 ${s.dye}`}>
                   <span className="title-lg block font-display font-medium leading-none tracking-[-0.015em]">{s.title}</span>
                   <span className="lede mt-5 block max-w-[24ch]">{s.desc}</span>
                 </span>
