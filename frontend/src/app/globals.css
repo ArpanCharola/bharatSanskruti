@@ -170,7 +170,7 @@ p { text-wrap: pretty; }
   .swatch .under { transition: translate 0.45s var(--ease-loom); }
 
   /* Photographs are framed on cloth, never stretched past what the file can hold. */
-  .mat { position: relative; display: grid; place-items: center; padding: clamp(1.4rem, 5vw, 4.5rem); --weave: 1.7; }
+  .mat { position: relative; overflow: clip; display: grid; place-items: center; padding: clamp(1.4rem, 5vw, 4.5rem); --weave: 1.7; }
   .mat figure { position: relative; background: #fff; padding: clamp(6px, 0.8vw, 12px); box-shadow: 0 18px 40px -14px rgb(20 22 58 / 0.55); max-width: 100%; }
   .mat img { display: block; width: 100%; height: auto; }
 
