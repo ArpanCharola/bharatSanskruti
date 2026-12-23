@@ -1,12 +1,37 @@
-# React + Vite
+# Bharat Sanskriti: frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The website, built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build && npm start
+npm run lint && npm run typecheck
+```
 
-## Expanding the ESLint configuration
+Node 22.18 or newer.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Connect the API
+
+Set `NEXT_PUBLIC_API_BASE_URL` to the address of the backend, without a slash at the end. The older name, `VITE_API_BASE_URL`, is read too. With neither, Vercel builds use the live API and local ones use `http://localhost:5000`.
+
+Heritage sites, festivals and traditions come from the API and are refreshed every 15 minutes. When the API is asleep, down or empty, the pages show a saved copy of the same records, so visitors never see an empty site.
+
+| Command | What it does |
+| --- | --- |
+| `npm run content` | Rebuilds the saved copy in `src/data` from the seed records in `backend/routes`. It only reads files. |
+| `npm run cloth` | Rebuilds `src/app/cloth.css` after a change to a fabric in `src/lib/cloth.ts`. |
+
+## Where things are
+
+- `src/app`: one folder per page, with the same addresses as before
+- `src/components`: the map, cards, forms and header
+- `src/lib/cloth.ts`: the 36 fabrics, one for each state and union territory
+- `src/data`: state pages, map outlines and the saved records
+- `public`: photos
+
+## The look
+
+India is a stitched map. Every state has its own cloth, and that cloth follows it everywhere: on the map, along the edge of its cards and around its photos. Type is set in Laila and Mukta, both drawn in India.
