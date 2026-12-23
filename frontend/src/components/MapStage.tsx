@@ -17,23 +17,23 @@ export function MapStage({ first = "rajasthan", sewing = false, eager = false }:
   return (
     <div className="relative">
       <QuiltMap id="map" active={active} onActive={setActive} sewing={sewing} />
-      <p className="absolute bottom-[1%] left-[1%] text-[0.72rem] leading-tight text-ash">Created with mapchart.net</p>
+      <p className="absolute bottom-0 left-[23%] text-[0.72rem] max-sm:static max-sm:text-center leading-tight text-ash">Created with mapchart.net</p>
       <Link
         href={`/states/${place.slug}`}
-        className="swatch z-10 mx-auto mt-4 w-full max-w-[25rem] bg-chuna sm:absolute sm:bottom-[4%] sm:right-0 sm:mt-0 sm:w-[clamp(12.5rem,35%,17rem)]"
+        className="swatch z-10 mx-auto mt-4 w-full max-w-[25rem] bg-chuna sm:absolute sm:right-[16.5%] sm:top-[73%] sm:mx-0 sm:mt-0 sm:w-[35%]"
         aria-live="polite"
       >
-        <span className="pic block aspect-[16/9] sm:aspect-[4/3]">
+        <span className="pic block aspect-[16/9]">
           <Image key={place.cover} src={place.cover} alt={place.name} fill sizes="(min-width: 640px) 272px, 400px" quality={72} className="object-cover" loading={eager ? "eager" : "lazy"} />
         </span>
         <span className={`edge pinked-b cloth-${place.slug}`} />
-        <span className="flex items-end justify-between gap-4 pt-3">
+        <span className="flex items-end justify-between gap-3 pt-2.5">
           <span>
-            <span className="title-md block font-display font-medium">{place.name}</span>
-            <span className="mt-1 block leading-snug text-ash">{place.tagline}</span>
+            <span className="block font-display text-[1.6rem] font-medium leading-[1.1] sm:text-[clamp(1.1rem,1.6vw,1.6rem)]">{place.name}</span>
+            <span className="mt-1 block leading-snug text-ash sm:text-base">{place.tagline}</span>
           </span>
           <span className="inline-flex shrink-0 items-center gap-1.5 pb-0.5 font-semibold text-rani">
-            Explore <ArrowIcon size={18} />
+            <span className="sm:sr-only">Explore</span> <ArrowIcon size={20} />
           </span>
         </span>
       </Link>

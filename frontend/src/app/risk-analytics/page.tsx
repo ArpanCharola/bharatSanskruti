@@ -61,7 +61,7 @@ export default function Page() {
           <ul className="mt-8 grid gap-x-16 gap-y-2.5 lg:grid-cols-2 lg:[grid-auto-flow:column] lg:[grid-template-rows:repeat(18,auto)]">
             {COUNTS.flatMap(([n, names]) => names.map((name) => (
               <li key={name} className="grid grid-cols-[minmax(0,10.5rem)_1fr] items-center gap-4 sm:grid-cols-[13rem_1fr]">
-                <Link href={`/states/${SLUG[name]}`} className="text-right leading-tight"><span className="thread">{name}</span></Link>
+                <Link href={`/states/${SLUG[name]}`} className="text-right leading-tight"><span className="thread-quiet">{name}</span></Link>
                 <span className="flex items-center gap-3">
                   <span className={`cloth-${SLUG[name]} h-7 ring-1 ring-kajal/25 [--weave:.7]`} style={{ width: `calc((100% - 2.2rem) * ${n / 12})` }} aria-hidden="true" />
                   <span className="font-semibold tabular-nums">{n}</span>
